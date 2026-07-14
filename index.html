@@ -5,55 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pocket Friendly — Personal Finance Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    POCKET FRIENDLY — fintech dashboard design tokens
-   Palette: soft neutral canvas, white cards, green brand,
-   coral/pink/purple/amber accent chips per category.
-   Display + body: Plus Jakarta Sans (rounded, modern, fintech).
-   Figures: IBM Plex Mono for a clean tabular ledger feel.
+   Palette: cool neutral canvas — teal, steel blue, indigo and
+   muted plum accents. Nothing neon; every hue is dialed back
+   toward slate so the dashboard reads calm rather than "candy".
+   Display: Fraunces (a quiet, editorial serif for headings/titles).
+   Body: Plus Jakarta Sans. Figures: IBM Plex Mono, ledger-style.
    ============================================================ */
 :root{
-  --bg: #F4F6F8;
+  --bg: #EEF2F6;
   --card: #FFFFFF;
-  --ink: #182620;
-  --ink-soft: #6B7686;
-  --ink-faint: #98A2B3;
-  --line: #E9ECF1;
-  --green: #16A34A;
-  --green-dark: #0F7A38;
-  --green-soft: #E4F8EC;
-  --coral: #E4574C;
-  --coral-soft: #FDEAE9;
-  --pink: #EC4899;
-  --pink-soft: #FCE7F3;
-  --purple: #7C5CFC;
-  --purple-soft: #EFEAFE;
-  --amber: #F59E0B;
-  --amber-soft: #FEF3DE;
-  --blue: #3B82F6;
-  --blue-soft: #E8F0FE;
+  --ink: #1C2733;
+  --ink-soft: #5B6B7C;
+  --ink-faint: #8B98A8;
+  --line: #DFE4EA;
+  --green: #0D8A76;
+  --green-dark: #0A6C5C;
+  --green-soft: #DEF0EC;
+  --coral: #9C4F63;
+  --coral-soft: #F1E4E8;
+  --pink: #6B5FA3;
+  --pink-soft: #EAE7F4;
+  --purple: #4E5AA8;
+  --purple-soft: #E6E8F5;
+  --amber: #92793C;
+  --amber-soft: #EDE7D6;
+  --blue: #3A6EA5;
+  --blue-soft: #E1EAF3;
   --shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 16px rgba(16,24,40,0.06);
   --radius: 16px;
   --radius-sm: 10px;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Fraunces', serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 }
 [data-theme="dark"]{
-  --bg: #10151C;
-  --card: #171E27;
-  --ink: #EDF1F5;
-  --ink-soft: #9AA5B4;
-  --ink-faint: #6B7686;
-  --line: #26303B;
-  --green-soft: #113322;
-  --coral-soft: #3A2220;
-  --pink-soft: #34202B;
-  --purple-soft: #251E3D;
-  --amber-soft: #3A2D14;
-  --blue-soft: #1B2A3D;
+  --bg: #0F151C;
+  --card: #161D26;
+  --ink: #E7ECF2;
+  --ink-soft: #93A0B2;
+  --ink-faint: #64728A;
+  --line: #232D3A;
+  --green: #34A690;
+  --green-dark: #22836F;
+  --green-soft: #102B25;
+  --coral: #C07E90;
+  --coral-soft: #2C2027;
+  --pink: #9C93D6;
+  --pink-soft: #221F35;
+  --purple: #8785D0;
+  --purple-soft: #1F1E34;
+  --amber: #C6A863;
+  --amber-soft: #2C2717;
+  --blue: #6D9CC9;
+  --blue-soft: #182634;
   --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 22px rgba(0,0,0,0.35);
 }
 *{box-sizing:border-box;}
@@ -64,7 +72,7 @@ body{
   font-family:var(--font-body);
   transition:background .25s ease, color .25s ease;
 }
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;margin:0 0 .3em;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;margin:0 0 .3em;}
 .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
 button{font-family:var(--font-body);cursor:pointer;}
 a{color:inherit;text-decoration:none;}
@@ -189,7 +197,7 @@ main{flex:1;padding:22px 26px 60px;}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;}
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.card-head h3{font-size:14.5px;display:flex;align-items:center;gap:7px;}
+.card-head h3{font-size:15.5px;font-weight:600;letter-spacing:-0.005em;display:flex;align-items:center;gap:7px;}
 .card-head .ch-link{font-size:12px;color:var(--green-dark);font-weight:700;}
 
 .grid{display:grid;gap:16px;}
@@ -224,8 +232,8 @@ main{flex:1;padding:22px 26px 60px;}
 
 /* greeting */
 .greet{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:8px;}
-.greet h1{font-size:23px;}
-.greet .sub{font-size:13.5px;color:var(--ink-soft);}
+.greet h1{font-size:25px;font-weight:600;}
+.greet .sub{font-size:13.5px;color:var(--ink-soft);font-style:italic;}
 .greet .updated{font-size:12px;color:var(--ink-faint);text-align:right;}
 
 /* stat cards */
@@ -260,6 +268,13 @@ main{flex:1;padding:22px 26px 60px;}
 .badge-pill.warn{background:var(--amber-soft);color:var(--amber);}
 .badge-pill.bad{background:var(--coral-soft);color:var(--coral);}
 
+/* alerts (premiums, SIPs, EMIs) */
+.alert{border-radius:12px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;border:1px solid transparent;}
+.alert.urgent{background:var(--coral-soft);color:var(--coral);border-color:var(--coral);}
+.alert.soon{background:var(--amber-soft);color:var(--amber);border-color:var(--amber);}
+.alert.info{background:var(--blue-soft);color:var(--blue);border-color:var(--blue);}
+.alert b{font-weight:700;}
+
 /* forms / tables (shared) */
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
 .form-actions{display:flex;gap:8px;margin-top:6px;}
@@ -284,7 +299,8 @@ tr:last-child td{border-bottom:none;}
 .rail-card.comment{background:var(--amber-soft);}
 .rail-card.encourage{background:var(--blue-soft);}
 .rail-card .rc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:6px;margin-bottom:8px;}
-.rail-card .rc-text{font-size:13.5px;line-height:1.55;color:var(--ink);}
+.rail-card .rc-text{font-size:13.5px;line-height:1.6;color:var(--ink);}
+.rail-card .rc-text.quote{font-family:var(--font-display);font-style:italic;font-size:15px;}
 .ach-row{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:12.5px;border-bottom:1px dashed var(--line);}
 .ach-row:last-child{border-bottom:none;}
 .ach-ic{width:28px;height:28px;border-radius:50%;background:var(--amber-soft);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
@@ -356,16 +372,45 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
 <div id="identityScreen" class="id-wrap">
   <div class="id-card">
     <div class="id-logo"><div class="mark">🌱</div><b>Pocket Friendly</b></div>
-    <p class="lead">Set up your personal copy of Pocket Friendly. Your name and email identify this tracker — once saved, ownership locks and can only be changed with a full Reset.</p>
+    <p class="lead">Enter your name and email to request access. We'll check your subscription status instantly — once approved, your name and email lock to this copy and can only change via Reset.</p>
     <div id="idAlertSlot"></div>
     <div class="field"><label for="idName">Full name</label><input id="idName" type="text" placeholder="e.g. Aishwarya Khobragade"></div>
     <div class="field"><label for="idEmail">Email</label><input id="idEmail" type="email" placeholder="e.g. you@example.com"></div>
-    <button class="btn btn-primary btn-block" id="idSaveBtn">🔒 Save &amp; Lock My Profile</button>
-    <div class="divider-or">or</div>
-    <button class="btn btn-outline btn-block" id="idDemoBtn">✨ Try the demo (sample data included)</button>
-    <p class="id-note">🔐 This tracker is for personal use only. Nothing is uploaded — everything lives in this browser via localStorage. Clearing browser data will erase it.</p>
+    <button class="btn btn-primary btn-block" id="idSaveBtn">🔒 Request Access</button>
+    <div class="divider-or" id="idDemoDivider">or</div>
+    <button class="btn btn-outline btn-block" id="idDemoBtn">Use demo profile (sample data included)</button>
+    <p class="id-note">🔐 Access is approved individually by the tracker owner. Once in, everything lives in this browser via localStorage — nothing else is uploaded.</p>
   </div>
 </div>
+
+<!-- ================= PENDING APPROVAL SCREEN ================= -->
+<div id="pendingScreen" class="id-wrap hidden">
+  <div class="id-card">
+    <div class="id-logo"><div class="mark">⏳</div><b>Pocket Friendly</b></div>
+    <p class="lead">Thanks! We've noted your request for <b id="pendingEmail"></b>. Access unlocks as soon as it's approved on our end.</p>
+    <div class="card" style="background:var(--bg);border:1px dashed var(--line);margin-bottom:16px;box-shadow:none;">
+      <div class="st-sub" style="margin-bottom:4px;font-weight:700;color:var(--ink);">How to get approved</div>
+      <div class="st-sub" id="paymentInstructionsSlot"></div>
+    </div>
+    <button class="btn btn-primary btn-block" id="pendingRecheckBtn">🔄 I've paid — check my status</button>
+    <button class="btn btn-ghost btn-block" id="pendingBackBtn" style="margin-top:8px;">← Use a different email</button>
+  </div>
+</div>
+
+<!-- ================= ACCESS REVOKED / NOT ACTIVE SCREEN ================= -->
+<div id="revokedScreen" class="id-wrap hidden">
+  <div class="id-card">
+    <div class="id-logo"><div class="mark">🔒</div><b>Pocket Friendly</b></div>
+    <p class="lead">Access for <b id="revokedEmail"></b> isn't currently active. This can happen if a subscription lapsed or hasn't been confirmed yet.</p>
+    <div class="card" style="background:var(--bg);border:1px dashed var(--line);margin-bottom:16px;box-shadow:none;">
+      <div class="st-sub" style="margin-bottom:4px;font-weight:700;color:var(--ink);">How to reactivate</div>
+      <div class="st-sub" id="paymentInstructionsSlot2"></div>
+    </div>
+    <button class="btn btn-primary btn-block" id="revokedRecheckBtn">🔄 Check again</button>
+    <button class="btn btn-ghost btn-block" id="revokedResetBtn" style="margin-top:8px;">Reset this device instead</button>
+  </div>
+</div>
+
 
 <!-- ================= APP SHELL ================= -->
 <div id="appShell" class="hidden">
@@ -377,7 +422,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
         <div class="avatar-badge" id="sbAvatar">A</div>
         <div>
           <div class="mp-name" id="sbName">User</div>
-          <div class="mp-tag">Dreamer • Planner • Achiever</div>
+          <div class="mp-tag">Personal Finance Account</div>
         </div>
       </div>
       <button class="btn btn-outline btn-block" style="margin-bottom:12px;" onclick="PF.go('settings')">View Profile</button>
@@ -386,7 +431,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
         <div class="sc-value" id="sbScoreValue">— <span>/100</span></div>
         <div class="sc-msg" id="sbScoreMsg">Add data to calculate</div>
         <div class="mini-progress"><div class="mini-progress-fill" id="sbScoreBar" style="width:0%;background:var(--green);"></div></div>
-        <div class="sc-hint">Keep it up and reach 90+ 🌟</div>
+        <div class="sc-hint">A score above 90 reflects excellent financial health.</div>
       </div>
     </div>
   </aside>
@@ -427,7 +472,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
 
     <footer class="disclaimer">
       🛡️ Pocket Friendly is an educational tool only — it does not provide financial, investment, insurance or tax advice. All figures are estimates you enter yourself; consult a licensed financial advisor before making decisions.
-      <br><strong>Single-user personal finance tracker</strong> — this copy is locked to the identity set at first use.
+      <br><strong>Single-user personal finance tracker</strong> — access is approved individually and this copy is locked to the identity set at first use.
     </footer>
   </div>
 </div>
@@ -445,6 +490,41 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
    ============================================================ */
 (function(){
   "use strict";
+
+  /* ================= ACCESS CONTROL — EDIT THESE FOUR LINES ================= *
+   * This gates login behind an approval check against a Google Sheet you
+   * control, via a small Google Apps Script "backend" (see the separate
+   * approval-backend.gs file + setup steps provided alongside this app).
+   * A static HTML file can't enforce this on its own — the actual approve/deny
+   * decision has to live somewhere outside the browser, which is what the
+   * Apps Script + Sheet does. Until APPROVAL_ENDPOINT is set, every request
+   * will show a friendly "not configured yet" notice instead of silently
+   * letting everyone in. */
+  const ACCESS_CONFIG = {
+    APPROVAL_ENDPOINT: "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE", // e.g. https://script.google.com/macros/s/XXXXXXXX/exec
+    CONTACT_EMAIL: "you@example.com", // shown to people awaiting approval
+    PAYMENT_INSTRUCTIONS: "Message you@example.com to arrange payment. Once confirmed you'll be approved — include the email address you used here.",
+    DEMO_ENABLED: true // set to false to remove the "try demo" button once you're live
+  };
+
+  async function checkApproval(email, name){
+    if(!ACCESS_CONFIG.APPROVAL_ENDPOINT || ACCESS_CONFIG.APPROVAL_ENDPOINT.indexOf("PASTE_YOUR")===0){
+      return { ok:false, reason:"not_configured" };
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(), 9000);
+    try{
+      const url = ACCESS_CONFIG.APPROVAL_ENDPOINT + "?email=" + encodeURIComponent(email) + "&name=" + encodeURIComponent(name||"");
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeout);
+      if(!res.ok) return { ok:false, reason:"server_error" };
+      const json = await res.json();
+      return { ok:true, approved: !!json.approved, raw: json };
+    } catch(err){
+      clearTimeout(timeout);
+      return { ok:false, reason:"network_error" };
+    }
+  }
 
   const uid = () => Math.random().toString(36).slice(2,9);
   const todayISO = () => new Date().toISOString().slice(0,10);
@@ -464,7 +544,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   /* ---------------- default data shape ---------------- */
   function freshData(){
     return {
-      income:[], expenses:[], investments:[], debts:[], savings:[], goals:[], insurance:[],
+      income:[], expenses:[], investments:[], debts:[], savings:[], goals:[], insurance:[], sips:[],
       emergencyFund:{ current:0, monthlyExpenseEstimate:0, targetMonths:6 },
       budget:{ customCategories:{} },
       unlockedBadges:[],
@@ -524,15 +604,17 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     d.investments.push({id:uid(), type:"Stocks", name:"Blue-chip portfolio", amount:175000, currentValue:210000, date:"2024-08-01"});
     d.investments.push({id:uid(), type:"Fixed Deposit", name:"Bank FD", amount:150000, currentValue:157500, date:"2023-11-01"});
     d.investments.push({id:uid(), type:"Gold", name:"Sovereign Gold Bonds", amount:50000, currentValue:57500, date:"2024-01-01"});
-    d.debts.push({id:uid(), name:"Car Loan", amount:320000, originalAmount:492000, interestRate:9.5, minPayment:18500});
+    d.debts.push({id:uid(), name:"Car Loan", amount:320000, originalAmount:492000, interestRate:9.5, minPayment:18500, nextEmiDate: addDays(2)});
     d.savings.push({id:uid(), name:"Primary savings account", amount:620000, date:"2025-01-01"});
     d.savings.push({id:uid(), name:"Recurring deposit", amount:280000, date:"2025-06-01"});
     d.emergencyFund = { current:240000, monthlyExpenseEstimate:60000, targetMonths:6 };
     d.goals.push({id:uid(), name:"Laptop Upgrade", target:60000, current:40000, deadline: addMonths(6)});
     d.goals.push({id:uid(), name:"Europe Trip", target:300000, current:120000, deadline: addYears(3)});
     d.goals.push({id:uid(), name:"Financial Freedom", target:2500000, current:850000, deadline: addYears(12)});
-    d.insurance.push({id:uid(), name:"Term Life Cover", type:"life", coverage:5000000, premium:14000, frequency:"yearly", premiumDate: addDays(45)});
+    d.insurance.push({id:uid(), name:"Term Life Cover", type:"life", coverage:5000000, premium:14000, frequency:"yearly", premiumDate: addDays(1)});
     d.insurance.push({id:uid(), name:"Family Health Plan", type:"health", coverage:1000000, premium:9000, frequency:"yearly", premiumDate: addDays(120)});
+    d.sips.push({id:uid(), name:"Nifty 50 Index Fund SIP", amount:10000, date: addDays(5)});
+    d.sips.push({id:uid(), name:"ELSS Tax Saver SIP", amount:5000, date: addDays(30)});
     // two months of history so the improvement tracker has something to compare
     const now = new Date();
     const prevMonth = new Date(now.getFullYear(), now.getMonth()-1, 1).toISOString().slice(0,7);
@@ -546,11 +628,13 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   /* ================= IDENTITY SCREEN ================= */
   function showIdentityScreen(alertMsg){
     document.getElementById("identityScreen").classList.remove("hidden");
+    document.getElementById("pendingScreen").classList.add("hidden");
+    document.getElementById("revokedScreen").classList.add("hidden");
     document.getElementById("appShell").classList.add("hidden");
     document.getElementById("idAlertSlot").innerHTML = alertMsg ? `<div class="id-alert">🔒 ${alertMsg}</div>` : "";
   }
 
-  document.getElementById("idSaveBtn").addEventListener("click", ()=>{
+  document.getElementById("idSaveBtn").addEventListener("click", async ()=>{
     if(loadIdentity()){
       showIdentityScreen("This tracker is already assigned to a user. Reset required to change ownership.");
       return;
@@ -559,10 +643,28 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     const email = document.getElementById("idEmail").value.trim();
     if(!name || !email){ showToast("Please enter both name and email"); return; }
     if(!/^\S+@\S+\.\S+$/.test(email)){ showToast("Please enter a valid email address"); return; }
-    saveIdentity(name, email);
-    data = freshData();
-    saveData(true);
-    bootApp();
+
+    setIdSaveLoading(true);
+    const result = await checkApproval(email, name);
+    setIdSaveLoading(false);
+
+    if(!result.ok){
+      if(result.reason==="not_configured"){
+        document.getElementById("idAlertSlot").innerHTML = `<div class="id-alert">⚙️ Approval checking isn't configured yet. (Owner: set ACCESS_CONFIG.APPROVAL_ENDPOINT in the HTML — see approval-backend.gs setup notes.)</div>`;
+      } else {
+        document.getElementById("idAlertSlot").innerHTML = `<div class="id-alert">⚠️ Couldn't reach the approval check right now. Please try again in a moment.</div>`;
+      }
+      return;
+    }
+
+    if(result.approved){
+      saveIdentity(name, email);
+      data = freshData();
+      saveData(true);
+      bootApp();
+    } else {
+      showPendingScreen(name, email);
+    }
   });
 
   document.getElementById("idDemoBtn").addEventListener("click", ()=>{
@@ -576,6 +678,86 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     bootApp();
     showToast("Demo profile loaded — explore freely, then Reset any time");
   });
+
+  function setIdSaveLoading(loading){
+    const btn = document.getElementById("idSaveBtn");
+    btn.disabled = loading;
+    btn.textContent = loading ? "Checking access…" : "🔒 Request Access";
+  }
+
+  /* ---------------- pending approval screen ---------------- */
+  let pendingContext = null;
+  function showPendingScreen(name, email){
+    pendingContext = { name, email };
+    document.getElementById("identityScreen").classList.add("hidden");
+    document.getElementById("revokedScreen").classList.add("hidden");
+    document.getElementById("appShell").classList.add("hidden");
+    document.getElementById("pendingScreen").classList.remove("hidden");
+    document.getElementById("pendingEmail").textContent = email;
+    document.getElementById("paymentInstructionsSlot").textContent = ACCESS_CONFIG.PAYMENT_INSTRUCTIONS;
+  }
+  document.getElementById("pendingRecheckBtn").addEventListener("click", async ()=>{
+    if(!pendingContext) return;
+    const btn = document.getElementById("pendingRecheckBtn");
+    btn.disabled = true; btn.textContent = "Checking…";
+    const result = await checkApproval(pendingContext.email, pendingContext.name);
+    btn.disabled = false; btn.textContent = "🔄 I've paid — check my status";
+    if(result.ok && result.approved){
+      saveIdentity(pendingContext.name, pendingContext.email);
+      data = freshData();
+      saveData(true);
+      document.getElementById("pendingScreen").classList.add("hidden");
+      bootApp();
+    } else if(result.ok){
+      showToast("Still not approved yet — try again shortly, or contact " + ACCESS_CONFIG.CONTACT_EMAIL);
+    } else {
+      showToast("Couldn't reach the approval check. Please try again in a moment.");
+    }
+  });
+  document.getElementById("pendingBackBtn").addEventListener("click", ()=>{
+    pendingContext = null;
+    document.getElementById("pendingScreen").classList.add("hidden");
+    showIdentityScreen(null);
+  });
+
+  /* ---------------- access revoked / not active screen ---------------- */
+  function showRevokedScreen(ident){
+    document.getElementById("appShell").classList.add("hidden");
+    document.getElementById("identityScreen").classList.add("hidden");
+    document.getElementById("pendingScreen").classList.add("hidden");
+    document.getElementById("revokedScreen").classList.remove("hidden");
+    document.getElementById("revokedEmail").textContent = ident.email;
+    document.getElementById("paymentInstructionsSlot2").textContent = ACCESS_CONFIG.PAYMENT_INSTRUCTIONS;
+  }
+  document.getElementById("revokedRecheckBtn").addEventListener("click", async ()=>{
+    const ident = loadIdentity();
+    if(!ident) return;
+    const btn = document.getElementById("revokedRecheckBtn");
+    btn.disabled = true; btn.textContent = "Checking…";
+    const result = await checkApproval(ident.email, ident.name);
+    btn.disabled = false; btn.textContent = "🔄 Check again";
+    if(result.ok && result.approved){
+      document.getElementById("revokedScreen").classList.add("hidden");
+      bootApp();
+    } else if(result.ok){
+      showToast("Still not active. Contact " + ACCESS_CONFIG.CONTACT_EMAIL);
+    } else {
+      showToast("Couldn't reach the approval check. Please try again in a moment.");
+    }
+  });
+
+  document.getElementById("revokedResetBtn").addEventListener("click", ()=>{ PF.resetAll(); });
+
+  /* Re-checks an already-locked identity in the background on boot. Fails
+     open on network errors / unconfigured endpoint (so an outage on your
+     backend doesn't lock out the owner) but blocks with showRevokedScreen()
+     if the backend explicitly says the email is no longer approved. */
+  async function revalidateAccess(ident){
+    const result = await checkApproval(ident.email, ident.name);
+    if(result.ok && result.approved===false){
+      showRevokedScreen(ident);
+    }
+  }
 
   /* ================= BOOT ================= */
   function bootApp(){
@@ -698,6 +880,36 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     return Math.round(((cur-prev)/Math.abs(prev))*100);
   }
 
+  /* ================= UPCOMING PAYMENT ALERTS (premiums, SIPs, EMIs) ================= */
+  function getInsuranceAlerts(){
+    return data.insurance.reduce((acc,p)=>{
+      const d = daysUntil(p.premiumDate);
+      if(d<=2 && d>=0) acc.push({level: d<=1?"urgent":"soon", text:`${escapeHtml(p.name)} premium of ${fmt(p.premium)} is due ${d===0?"today":"in "+d+" day"+(d===1?"":"s")}.`});
+      return acc;
+    },[]);
+  }
+  function getSipAlerts(){
+    return data.sips.reduce((acc,s)=>{
+      const d = daysUntil(s.date);
+      if(d<=2 && d>=0) acc.push({level: d<=1?"urgent":"soon", text:`${escapeHtml(s.name)} SIP contribution of ${fmt(s.amount)} is due ${d===0?"today":"in "+d+" day"+(d===1?"":"s")}.`});
+      return acc;
+    },[]);
+  }
+  function getDebtAlerts(){
+    return data.debts.reduce((acc,dbt)=>{
+      const d = daysUntil(dbt.nextEmiDate);
+      if(d<=2 && d>=0) acc.push({level: d<=1?"urgent":"soon", text:`${escapeHtml(dbt.name)} EMI of ${fmt(dbt.minPayment)} is due ${d===0?"today":"in "+d+" day"+(d===1?"":"s")}.`});
+      return acc;
+    },[]);
+  }
+  function getAllAlerts(){
+    return [...getInsuranceAlerts(), ...getSipAlerts(), ...getDebtAlerts()];
+  }
+  function renderAlertBanner(alerts){
+    if(!alerts.length) return "";
+    return alerts.map(a=>`<div class="alert ${a.level==='urgent'?'urgent':'soon'}">${a.level==='urgent'?'⏰':'📅'} ${a.text}</div>`).join("");
+  }
+
   /* ================= POCKET FRIENDLY SCORE ================= */
   function computeScore(){
     const income = totalIncome();
@@ -721,10 +933,10 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     else if(overall>40){ band="average"; color="var(--amber)"; }
 
     let msg;
-    if(overall===0 && income===0) msg = "Add your income and expenses to calculate your score.";
-    else if(band==="strong") msg = "Excellent financial discipline! Keep it up.";
-    else if(band==="average") msg = "You're doing well, but your savings can improve.";
-    else msg = "There's room to grow — start with logging income and expenses.";
+    if(overall===0 && income===0) msg = "Log your income and expenses to calculate your score.";
+    else if(band==="strong") msg = "Strong financial discipline across savings, spending, and protection.";
+    else if(band==="average") msg = "Reasonable financial health overall; savings could be improved.";
+    else msg = "Score is limited by incomplete data. Begin by logging income and expenses.";
 
     return { overall, band, color, msg, savingsScore, spendingScore, investmentScore, insuranceScore };
   }
@@ -739,25 +951,25 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
       const change = prev ? pctChange(netSavings(), prev.income-prev.expenses) : null;
       let line = `Your savings rate is ${rate}%`;
       if(change!=null) line += ` — ${change>=0?'improved by '+change+'%':'down '+Math.abs(change)+'%'} this month`;
-      line += rate>=20 ? ". Keep building your financial freedom! 💚" : ". Aim for 20% or more where you can.";
+      line += rate>=20 ? ". This supports long-term financial stability." : ". Consider targeting a savings rate of 20% or higher.";
       insights.push(line);
     } else {
       insights.push("Add your income to unlock personalised insights.");
     }
     if(exp>0){
       const wantPct = Math.round((totalWants()/exp)*100);
-      if(wantPct>40) insights.push(`Wants make up ${wantPct}% of spending — trimming toward 30% would help.`);
+      if(wantPct>40) insights.push(`Discretionary spending represents ${wantPct}% of total expenses. Reducing this toward 30% is advisable.`);
     }
     return insights;
   }
   function getEncouragement(score){
-    const quotes = [
-      ["Discipline today, freedom tomorrow.", "You are building the life you dream of. Keep going! 🌱"],
-      ["Small steps, big results.", "Every entry you log gets you closer to your goals."],
-      ["Consistency beats intensity.", "A little tracking each week compounds into real control."],
+    const messages = [
+      "Your financial habits are well established. Continuing this level of consistency will support your long-term goals.",
+      "You are making steady progress. Small, consistent adjustments will further strengthen your financial position.",
+      "Building strong financial habits takes time. Begin by logging your income and expenses consistently.",
     ];
     const idx = score.overall>=70 ? 0 : (score.overall>=40 ? 1 : 2);
-    return quotes[idx];
+    return messages[idx];
   }
 
   /* ================= ACHIEVEMENTS ================= */
@@ -827,14 +1039,17 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     const greeting = hour<12 ? "Good morning" : hour<18 ? "Good afternoon" : "Good evening";
     const firstName = identity.name.split(" ")[0];
 
+    const alerts = getAllAlerts();
     el.innerHTML = `
       <div class="greet">
         <div>
-          <h1>${greeting}, ${escapeHtml(firstName)}! 🌞</h1>
-          <div class="sub">You're doing great! Keep going and make your future amazing.</div>
+          <h1>${greeting}, ${escapeHtml(firstName)}</h1>
+          <div class="sub">Here is a summary of your financial position.</div>
         </div>
-        <div class="updated">Last updated: Today, ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} ℹ️</div>
+        <div class="updated">Last updated: Today, ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</div>
       </div>
+
+      ${alerts.length ? `<div style="margin-bottom:16px;">${renderAlertBanner(alerts)}</div>` : ""}
 
       ${renderScoreBanner(score)}
 
@@ -868,7 +1083,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
           <div class="card">${renderGoalsOverview()}</div>
 
           <div class="tip-banner">
-            <div>💡 <b>Did you know?</b> Investing just ₹5,000 every month can grow to ₹1 Crore in 30 years with 12% returns.</div>
+            <div><b>Insight:</b> A monthly investment of ₹5,000 can grow to approximately ₹1 crore over 30 years at a 12% annual return.</div>
             <a class="btn btn-outline" onclick="PF.go('learning')" style="cursor:pointer;">Learn More →</a>
           </div>
         </div>
@@ -889,8 +1104,8 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
           </div>
 
           <div class="rail-card encourage">
-            <div class="rc-tag">💙 Encouragement</div>
-            ${(()=>{ const [q,m]=getEncouragement(score); return `<div class="rc-text" style="font-style:italic;">"${escapeHtml(q)}"</div><div class="rc-text" style="margin-top:6px;">${escapeHtml(m)} 🌿</div>`; })()}
+            <div class="rc-tag">A Note For You</div>
+            <div class="rc-text quote">${escapeHtml(getEncouragement(score))}</div>
           </div>
 
           <div class="rail-card">
@@ -921,7 +1136,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   }
   function improvementMini(label, cur, prev, invert){
     const pct = pctChange(cur, prev);
-    const words = pct==null ? "Not enough data yet" : (invert ? (pct<=0?"Great control!":"Watch this") : (pct>=15?"Amazing!":pct>=0?"Good increase":"Keep going!"));
+    const words = pct==null ? "Insufficient data" : (invert ? (pct<=0?"Under control":"Review recommended") : (pct>=15?"Above average":pct>=0?"Modest increase":"Below prior month"));
     return `<div class="card" style="text-align:center;">
       <div style="font-size:12px;color:var(--ink-soft);font-weight:600;">${label}</div>
       <div style="margin:6px 0;">${trendChip(pct, invert)}</div>
@@ -954,7 +1169,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
       </div>
       <div class="progress"><div class="progress-fill" style="width:${pct}%;background:var(--green);"></div></div>
       <div style="font-size:11.5px;color:${gap>0?'var(--amber)':'var(--green-dark)'};margin-top:8px;font-weight:600;">
-        ${gap>0 ? `You are ${gap.toFixed(1)} months away from your goal!` : "🎉 You've reached your emergency fund goal!"}
+        ${gap>0 ? `${gap.toFixed(1)} months remain to reach the target.` : "Emergency fund target has been reached."}
       </div>
     </div>`;
   }
@@ -1017,7 +1232,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
       <div class="st-sub">Debt Payoff Progress: <b>${Math.round(paidPct)}%</b></div>
       <div class="progress"><div class="progress-fill" style="width:${paidPct}%;background:var(--blue);"></div></div>
       <div style="font-size:11.5px;color:var(--ink-faint);margin-top:8px;">
-        ${monthsLeft ? `You can be debt free in ${monthsLeft} months` : (outstanding===0 ? "🎉 You're debt free!" : "Add a monthly EMI to estimate your payoff date")}
+        ${monthsLeft ? `Estimated ${monthsLeft} months to full repayment.` : (outstanding===0 ? "No outstanding debt." : "Add a monthly EMI to estimate a repayment timeline.")}
       </div>
     </div>`;
   }
@@ -1132,7 +1347,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
 
   function updateScoreCard(score){
     document.getElementById("sbScoreValue").innerHTML = `${score.overall} <span>/100</span>`;
-    document.getElementById("sbScoreMsg").textContent = score.overall>70?"Great going!":score.overall>40?"Getting there!":"Let's build momentum!";
+    document.getElementById("sbScoreMsg").textContent = score.overall>70?"Strong standing":score.overall>40?"Average standing":"Needs attention";
     const bar = document.getElementById("sbScoreBar");
     bar.style.width = score.overall+"%";
     bar.style.background = score.color;
@@ -1251,8 +1466,10 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   /* ================= RENDER: SAVINGS & GOALS ================= */
   function renderSavingsGoals(){
     const el = document.getElementById("view-savingsgoals");
+    const iAlerts = getInsuranceAlerts();
     el.innerHTML = `
-      <div class="page-head"><div><h1>🎯 Savings & Goals</h1><div class="ph-sub">Where your money is parked, what you're aiming for, and how you're protected.</div></div>${pageControls()}</div>
+      <div class="page-head"><div><h1>🎯 Savings & Goals</h1><div class="ph-sub">Savings balances, goals, and insurance coverage in one place.</div></div>${pageControls()}</div>
+      ${iAlerts.length ? renderAlertBanner(iAlerts) : ""}
 
       <div class="section-title">🏦 Savings balances</div>
       <div class="card" style="margin-bottom:12px;">
@@ -1336,6 +1553,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   /* ================= RENDER: INVESTMENTS ================= */
   function renderInvestments(){
     const el = document.getElementById("view-investments");
+    const sAlerts = getSipAlerts();
     el.innerHTML = `
       <div class="page-head"><div><h1>📈 Investments</h1><div class="ph-sub">Track what you've invested and what it's worth today.</div></div>${pageControls()}</div>
       <div class="card">
@@ -1349,8 +1567,32 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
         <button class="btn btn-primary" onclick="PF.addInvestment()">+ Add investment</button>
       </div>
       <div class="section-title">Your investments</div>
-      <div class="card">${renderInvestmentTable()}</div>
+      <div class="card" style="margin-bottom:24px;">${renderInvestmentTable()}</div>
+
+      <div class="section-title">🔁 SIP contributions</div>
+      ${sAlerts.length ? renderAlertBanner(sAlerts) : ""}
+      <div class="card" style="margin-bottom:12px;">
+        <div class="form-grid">
+          <div class="field"><label>SIP name</label><input id="sip_name" placeholder="e.g. Nifty 50 Index Fund SIP"></div>
+          <div class="field"><label>Amount</label><input id="sip_amount" type="number" min="0" placeholder="0"></div>
+          <div class="field"><label>Next contribution date</label><input id="sip_date" type="date"></div>
+        </div>
+        <button class="btn btn-primary" onclick="PF.addSip()">+ Add SIP</button>
+      </div>
+      <div class="card">${renderSipTable()}</div>
     `;
+  }
+  function renderSipTable(){
+    if(!data.sips.length) return `<div class="empty">No recurring SIP contributions on record.</div>`;
+    return `<table><thead><tr><th>Name</th><th>Amount</th><th>Next date</th><th></th></tr></thead><tbody>
+      ${data.sips.map(s=>{
+        const dd = daysUntil(s.date);
+        const highlight = dd<=2 && dd>=0 ? `style="background:var(--coral-soft);"` : (dd<=7 && dd>=0 ? `style="background:var(--amber-soft);"` : "");
+        return `<tr ${highlight}>
+          <td>${escapeHtml(s.name)}</td><td class="num">${fmt(s.amount)}</td><td class="num">${s.date||"—"}</td>
+          <td class="row-actions"><button class="mini-btn" onclick="PF.editSip('${s.id}')">Edit</button><button class="mini-btn del" onclick="PF.deleteItem('sips','${s.id}')">Delete</button></td>
+        </tr>`;
+      }).join("")}</tbody></table>`;
   }
   function renderInvestmentTable(){
     if(!data.investments.length) return `<div class="empty">No investments logged yet.</div>`;
@@ -1368,8 +1610,10 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   /* ================= RENDER: DEBT ================= */
   function renderDebt(){
     const el = document.getElementById("view-debt");
+    const dAlerts = getDebtAlerts();
     el.innerHTML = `
-      <div class="page-head"><div><h1>💳 Debt Tracker</h1><div class="ph-sub">See exactly what you owe and when you'll be free of it.</div></div>${pageControls()}</div>
+      <div class="page-head"><div><h1>💳 Debt Tracker</h1><div class="ph-sub">A record of outstanding balances and repayment schedules.</div></div>${pageControls()}</div>
+      ${dAlerts.length ? renderAlertBanner(dAlerts) : ""}
       <div class="card">
         <div class="form-grid">
           <div class="field"><label>Debt name</label><input id="debt_name" placeholder="e.g. Credit card, Car loan"></div>
@@ -1377,6 +1621,7 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
           <div class="field"><label>Outstanding amount</label><input id="debt_amount" type="number" min="0" placeholder="0"></div>
           <div class="field"><label>Interest rate (% p.a.)</label><input id="debt_rate" type="number" min="0" placeholder="0"></div>
           <div class="field"><label>Monthly EMI</label><input id="debt_min" type="number" min="0" placeholder="0"></div>
+          <div class="field"><label>Next EMI due date</label><input id="debt_emidate" type="date"></div>
         </div>
         <button class="btn btn-primary" onclick="PF.addDebt()">+ Add debt</button>
       </div>
@@ -1385,13 +1630,18 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
     `;
   }
   function renderDebtTable(){
-    if(!data.debts.length) return `<div class="empty">No debts logged. If you're debt-free, that's worth celebrating!</div>`;
-    return `<table><thead><tr><th>Name</th><th>Outstanding</th><th>Interest</th><th>Monthly EMI</th><th></th></tr></thead><tbody>
-      ${data.debts.map(d=>`<tr>
+    if(!data.debts.length) return `<div class="empty">No debts on record.</div>`;
+    return `<table><thead><tr><th>Name</th><th>Outstanding</th><th>Interest</th><th>Monthly EMI</th><th>Next due</th><th></th></tr></thead><tbody>
+      ${data.debts.map(d=>{
+        const dd = daysUntil(d.nextEmiDate);
+        const highlight = dd<=2 && dd>=0 ? `style="background:var(--coral-soft);"` : (dd<=7 && dd>=0 ? `style="background:var(--amber-soft);"` : "");
+        return `<tr ${highlight}>
         <td>${escapeHtml(d.name)} ${Number(d.interestRate)>15?'<span class="pill want">high interest</span>':''}</td>
         <td class="num">${fmt(d.amount)}</td><td class="num">${d.interestRate}%</td><td class="num">${fmt(d.minPayment)}</td>
+        <td class="num">${d.nextEmiDate||"—"}</td>
         <td class="row-actions"><button class="mini-btn" onclick="PF.editDebt('${d.id}')">Edit</button><button class="mini-btn del" onclick="PF.deleteItem('debts','${d.id}')">Delete</button></td>
-      </tr>`).join("")}</tbody></table>`;
+      </tr>`;
+      }).join("")}</tbody></table>`;
   }
 
   /* ================= RENDER: REPORTS ================= */
@@ -1681,6 +1931,18 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
       const premiumDate=prompt("Next premium date (YYYY-MM-DD):",item.premiumDate); if(premiumDate===null) return;
       item.premiumDate=premiumDate; finishEdit("savingsgoals"); },
 
+    addSip(){
+      const name = document.getElementById("sip_name").value.trim();
+      const amount = document.getElementById("sip_amount").value;
+      const date = document.getElementById("sip_date").value;
+      if(!name||!date){ showToast("Please fill in SIP name and date"); return; }
+      data.sips.push({id:uid(), name, amount:Number(amount)||0, date});
+      finishEdit("investments");
+    },
+    editSip(id){ const item=data.sips.find(i=>i.id===id); if(!item) return;
+      const date=prompt("Next contribution date (YYYY-MM-DD):",item.date); if(date===null) return;
+      item.date=date; finishEdit("investments"); },
+
     addInvestment(){
       const type = document.getElementById("inv_type").value;
       const name = document.getElementById("inv_name").value.trim();
@@ -1701,13 +1963,15 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
       const amount = document.getElementById("debt_amount").value;
       const interestRate = document.getElementById("debt_rate").value || 0;
       const minPayment = document.getElementById("debt_min").value || 0;
+      const nextEmiDate = document.getElementById("debt_emidate").value;
       if(!name||!amount){ showToast("Please fill in name and outstanding amount"); return; }
-      data.debts.push({id:uid(), name, originalAmount:Number(originalAmount)||Number(amount), amount:Number(amount), interestRate:Number(interestRate), minPayment:Number(minPayment)});
+      data.debts.push({id:uid(), name, originalAmount:Number(originalAmount)||Number(amount), amount:Number(amount), interestRate:Number(interestRate), minPayment:Number(minPayment), nextEmiDate});
       finishEdit("debt");
     },
     editDebt(id){ const item=data.debts.find(i=>i.id===id); if(!item) return;
       const amount=prompt("Outstanding amount:",item.amount); if(amount===null) return;
-      item.amount=Number(amount)||0; finishEdit("debt"); },
+      const nextEmiDate=prompt("Next EMI due date (YYYY-MM-DD):", item.nextEmiDate||""); if(nextEmiDate===null) return;
+      item.amount=Number(amount)||0; item.nextEmiDate=nextEmiDate; finishEdit("debt"); },
 
     deleteItem(collection, id){
       if(!confirm("Delete this entry?")) return;
@@ -1731,6 +1995,8 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
       localStorage.removeItem("pf_data");
       identity = null; data = null;
       document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("pendingScreen").classList.add("hidden");
+      document.getElementById("revokedScreen").classList.add("hidden");
       document.getElementById("idName").value = "";
       document.getElementById("idEmail").value = "";
       showIdentityScreen(null);
@@ -1749,9 +2015,14 @@ footer.disclaimer{border-top:1px solid var(--line);padding:16px 26px 26px;text-a
   }
 
   /* ================= BOOT ================= */
+  if(!ACCESS_CONFIG.DEMO_ENABLED){
+    document.getElementById("idDemoBtn").classList.add("hidden");
+    document.getElementById("idDemoDivider").classList.add("hidden");
+  }
   const existingIdentity = loadIdentity();
   if(existingIdentity){
     bootApp();
+    revalidateAccess(existingIdentity);
   } else {
     showIdentityScreen(null);
   }
